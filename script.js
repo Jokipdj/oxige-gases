@@ -1,6 +1,7 @@
 /**
  * Oxigê Gases Ltda — Script Principal
- * Interações: Menu Mobile, Cards de Produtos, Calculadora de Autonomia e Orçamento WhatsApp
+ * Interações: Visor Hero, Lightbox, Tabs CO₂/Eventos, Scroll Reveal,
+ * Menu Mobile, Calculadora de Autonomia e Orçamento WhatsApp
  */
 (function () {
   'use strict';
@@ -8,27 +9,14 @@
   const WHATSAPP_NUMBER = '5531986494668';
   const RESIDUAL_SAFETY_PRESSURE = 10; // kgf/cm² (margem de segurança padrão)
 
-  /**
-   * Monta uma URL oficial do WhatsApp com mensagem codificada.
-   * @param {string} message
-   * @returns {string}
-   */
   function buildWhatsAppUrl(message) {
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  /**
-   * Garante um número dentro de [min, max].
-   */
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
   }
 
-  /**
-   * Faz o parse de número decimal aceitando vírgula ou ponto.
-   * @param {string} raw
-   * @returns {number}
-   */
   function parseDecimal(raw) {
     if (typeof raw !== 'string') return NaN;
     const normalized = raw.trim().replace(',', '.');
@@ -36,30 +24,260 @@
     return Number(normalized);
   }
 
-  /**
-   * Formata número inteiro no padrão brasileiro (ex.: 5.600).
-   */
   function formatIntBR(value) {
     return Math.round(value).toLocaleString('pt-BR');
   }
 
-  /**
-   * Inicializa os ícones Lucide carregados via CDN.
-   */
   function initIcons() {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
   }
 
-  /**
-   * Atualiza o ano no rodapé automaticamente.
-   */
   function initFooterYear() {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
     }
+  }
+
+  /**
+   * Animação progressiva suave ao rolar a página.
+   */
+  function initScrollReveal() {
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (!targets.length) return;
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    document.documentElement.classList.add('has-motion');
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  /**
+   * Modal Lightbox para ampliar fotos dos produtos e do Hero.
+   */
+  function initLightbox() {
+    const lightbox = document.getElementById('mediaLightbox');
+    const backdrop = document.getElementById('lightboxBackdrop');
+    const closeBtn = document.getElementById('lightboxClose');
+    const imgEl = document.getElementById('lightboxImg');
+    const titleEl = document.getElementById('lightboxTitle');
+    const descEl = document.getElementById('lightboxDesc');
+    const waBtn = document.getElementById('lightboxWaBtn');
+
+    if (!lightbox || !imgEl || !titleEl || !descEl || !waBtn) return null;
+
+    let lastTrigger = null;
+
+    function openLightbox({ src, alt, title, desc, waText }, triggerEl) {
+      lastTrigger = triggerEl || document.activeElement;
+      imgEl.src = src;
+      imgEl.alt = alt || title || 'Oxigê Gases';
+      titleEl.textContent = title || 'Oxigê Gases';
+      descEl.textContent = desc || '';
+      waBtn.href = buildWhatsAppUrl(
+        waText || 'Olá, Oxigê Gases! Gostaria de solicitar um orçamento.'
+      );
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (backdrop) backdrop.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+
+    // Triggers dos cards de produto (botão ampliar + clique na própria imagem)
+    document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+      const payload = {
+        src: btn.getAttribute('data-src'),
+        title: btn.getAttribute('data-title'),
+        desc: btn.getAttribute('data-desc'),
+        waText: btn.getAttribute('data-wa')
+      };
+
+      btn.addEventListener('click', () => openLightbox(payload, btn));
+
+      const cardMedia = btn.closest('.product-card__media');
+      const cardImg = cardMedia ? cardMedia.querySelector('img') : null;
+      if (cardImg) {
+        cardImg.addEventListener('click', () => openLightbox(payload, btn));
+      }
+    });
+
+    return { openLightbox };
+  }
+
+  /**
+   * Visor interativo do Hero com crossfade suave, miniaturas e rotação opcional.
+   */
+  function initHeroShowcase(lightboxApi) {
+    const showcase = document.getElementById('heroShowcase');
+    const mainImg = document.getElementById('heroMainImg');
+    const zoomBtn = document.getElementById('heroZoomBtn');
+    const thumbs = Array.from(document.querySelectorAll('.hero-thumb'));
+
+    if (!showcase || !mainImg || !thumbs.length) return;
+
+    let activeIndex = 0;
+    let switchTimer = null;
+    let autoTimer = null;
+
+    function selectSlide(index) {
+      const safeIndex = ((index % thumbs.length) + thumbs.length) % thumbs.length;
+      const thumb = thumbs[safeIndex];
+      activeIndex = safeIndex;
+
+      thumbs.forEach((btn, i) => {
+        const active = i === safeIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      const nextSrc = thumb.getAttribute('data-src');
+      const nextAlt = thumb.getAttribute('data-alt') || '';
+
+      if (mainImg.getAttribute('src') === nextSrc) return;
+
+      window.clearTimeout(switchTimer);
+      mainImg.classList.add('is-switching');
+
+      switchTimer = window.setTimeout(() => {
+        if (nextSrc) mainImg.src = nextSrc;
+        mainImg.alt = nextAlt;
+        mainImg.classList.remove('is-switching');
+      }, 170);
+    }
+
+    thumbs.forEach((thumb, idx) => {
+      thumb.addEventListener('click', () => {
+        selectSlide(idx);
+        stopAuto();
+      });
+    });
+
+    function startAuto() {
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      stopAuto();
+      autoTimer = window.setInterval(() => {
+        selectSlide(activeIndex + 1);
+      }, 5500);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    showcase.addEventListener('mouseenter', stopAuto);
+    showcase.addEventListener('mouseleave', startAuto);
+    showcase.addEventListener('focusin', stopAuto);
+
+    if (zoomBtn && lightboxApi) {
+      const openActiveInLightbox = () => {
+        const activeThumb = thumbs[activeIndex];
+        const title = activeThumb.getAttribute('data-title') || 'Oxigê Gases';
+        lightboxApi.openLightbox(
+          {
+            src: activeThumb.getAttribute('data-src'),
+            alt: activeThumb.getAttribute('data-alt'),
+            title,
+            desc: activeThumb.getAttribute('data-desc'),
+            waText: `Olá, Oxigê Gases! Gostaria de solicitar um orçamento para ${title}.`
+          },
+          zoomBtn
+        );
+      };
+
+      zoomBtn.addEventListener('click', openActiveInLightbox);
+      mainImg.style.cursor = 'zoom-in';
+      mainImg.addEventListener('click', openActiveInLightbox);
+    }
+
+    startAuto();
+  }
+
+  /**
+   * Tabs interativas da seção Soluções Especiais (Água com Gás, Eventos e BioCO₂).
+   */
+  function initSpotlightTabs() {
+    const tabs = document.querySelectorAll('.spotlight-tab');
+    const imgEl = document.getElementById('spotlightImg');
+    const titleEl = document.getElementById('spotlightTitle');
+    const textEl = document.getElementById('spotlightText');
+    const waBtn = document.getElementById('spotlightWaBtn');
+
+    if (!tabs.length || !imgEl || !titleEl || !textEl || !waBtn) return;
+
+    let switchTimer = null;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          const isMatch = t === tab;
+          t.classList.toggle('is-active', isMatch);
+          t.setAttribute('aria-selected', String(isMatch));
+        });
+
+        const nextImg = tab.getAttribute('data-img');
+        const nextAlt = tab.getAttribute('data-alt') || '';
+        const nextTitle = tab.getAttribute('data-title') || '';
+        const nextText = tab.getAttribute('data-text') || '';
+        const nextWa = tab.getAttribute('data-wa') || '';
+
+        titleEl.textContent = nextTitle;
+        textEl.textContent = nextText;
+        waBtn.href = buildWhatsAppUrl(nextWa);
+
+        if (nextImg && imgEl.getAttribute('src') !== nextImg) {
+          window.clearTimeout(switchTimer);
+          imgEl.classList.add('is-switching');
+          switchTimer = window.setTimeout(() => {
+            imgEl.src = nextImg;
+            imgEl.alt = nextAlt;
+            imgEl.classList.remove('is-switching');
+          }, 160);
+        }
+      });
+    });
   }
 
   /**
@@ -103,7 +321,7 @@
   }
 
   /**
-   * Links secundários dos cards de produto:
+   * Links secundários dos cards e aplicações:
    * rolam até #orcamento, pré-selecionam a categoria e focam o campo Nome.
    */
   function initProductQuoteTriggers() {
@@ -115,7 +333,8 @@
     if (!triggers.length || !quoteSection || !needSelect) return;
 
     triggers.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
         const category = btn.getAttribute('data-category');
         if (category) {
           needSelect.value = category;
@@ -206,7 +425,6 @@
       const rawPressure = parseDecimal(pressureInput.value);
       const pressure = Number.isNaN(rawPressure) ? 0 : clamp(rawPressure, 0, 200);
 
-      // Pressão residual de segurança = 10 kgf/cm²
       const usefulPressure =
         pressure <= RESIDUAL_SAFETY_PRESSURE ? 0 : pressure - RESIDUAL_SAFETY_PRESSURE;
 
@@ -214,31 +432,25 @@
       const flow =
         Number.isNaN(rawFlow) || rawFlow <= 0 ? 0.5 : clamp(rawFlow, 0.5, 15);
 
-      // Fórmulas técnicas:
-      // Volume útil disponível (L) = Volume Hidráulico (L) * Pressão útil
-      // Tempo total (min) = Volume útil disponível (L) / Fluxo prescrito (L/min)
       const availableVolumeL = hydraulicVolume * usefulPressure;
       const autonomyMinutes = availableVolumeL / flow;
 
       const { roundedMinutes, mainLabel, daysLabel } = formatAutonomy(autonomyMinutes);
 
-      // Percentual da carga no manômetro = (Pressão atual / 200) * 100 (entre 0% e 100%)
       const pressurePct = clamp(Math.round((pressure / 200) * 100), 0, 100);
       if (pressurePercentHint) {
         pressurePercentHint.textContent = `${pressurePct}% da carga`;
       }
 
-      // Alerta APENAS quando pressão atual <= 50 kgf/cm² (25%) OU tempo restante < 6 horas (360 min)
       const isLow = pressure <= 50 || autonomyMinutes < 360;
 
       if (pressureMeterFill) {
         pressureMeterFill.style.width = `${pressurePct}%`;
         pressureMeterFill.style.background = isLow
           ? 'linear-gradient(90deg, #F59E0B 0%, #D97706 100%)'
-          : 'linear-gradient(90deg, #10B981 0%, #0284C7 100%)';
+          : 'linear-gradient(90deg, #10B981 0%, #166534 100%)';
       }
 
-      // Atualiza os valores exibidos
       timeDisplay.textContent = mainLabel;
       if (daysDisplay) daysDisplay.textContent = daysLabel;
       if (volumeDisplay) volumeDisplay.textContent = `${formatIntBR(availableVolumeL)} L`;
@@ -250,7 +462,6 @@
       if (lowAlert) lowAlert.hidden = !isLow;
       if (okAlert) okAlert.hidden = isLow;
 
-      // Atualiza link dinâmico do botão WhatsApp da Calculadora
       const selectedOption = cylinderSelect.options[cylinderSelect.selectedIndex];
       const cylinderLabel = selectedOption
         ? selectedOption.getAttribute('data-label') || selectedOption.textContent.trim()
@@ -324,7 +535,6 @@
       updateCalculation();
     });
 
-    // Cálculo inicial ao carregar a página
     updateCalculation();
   }
 
@@ -414,6 +624,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
     initFooterYear();
+    initScrollReveal();
+    const lightboxApi = initLightbox();
+    initHeroShowcase(lightboxApi);
+    initSpotlightTabs();
     initMobileMenu();
     initProductQuoteTriggers();
     initOxygenCalculator();

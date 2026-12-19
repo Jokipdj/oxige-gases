@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oxigê Gases Ltda | Gases Industriais e Medicinais em Ipatinga e Vale do Aço</title>
-  <meta name="description" content="Oxigê Gases Ltda em Ipatinga - MG. Há mais de 26 anos fornecendo gases industriais, oxigênio medicinal e domiciliar, equipamentos e locação de cilindros com pronta entrega em Ipatinga, Coronel Fabriciano, Timóteo e Santana do Paraíso.">
-  <meta name="keywords" content="gases industriais Ipatinga, oxigênio medicinal Ipatinga, oxigênio domiciliar Vale do Aço, argônio acetileno CO2 Ipatinga, Oxigê Gases, recarga cilindro oxigênio, reguladores de pressão">
+  <meta name="description" content="Oxigê Gases Ltda em Ipatinga - MG. Empresa familiar fundada pelo Sr. José Geraldo há mais de 26 anos: gases industriais, oxigênio medicinal e domiciliar, argônio ultra puro, BioCO₂, recarga de água com gás, canhão de CO₂ para eventos e equipamentos no Vale do Aço.">
+  <meta name="keywords" content="gases industriais Ipatinga, oxigênio medicinal Ipatinga, oxigênio domiciliar Vale do Aço, argônio ultra puro, BioCO2, óxido nitroso, recarga água com gás Ipatinga, canhão CO2 eventos, Oxigê Gases">
   <meta name="author" content="Oxigê Gases Ltda">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0F2942">
+  <meta name="theme-color" content="#0B3328">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/logo-simbolo.png">
@@ -19,15 +19,15 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Oxigê Gases Ltda">
   <meta property="og:title" content="Oxigê Gases Ltda | Gases Industriais e Medicinais em Ipatinga e Vale do Aço">
-  <meta property="og:description" content="Pronta entrega de gases industriais, oxigênio medicinal domiciliar e equipamentos certificados em Ipatinga e todo o Vale do Aço. Peça seu orçamento pelo WhatsApp em segundos.">
-  <meta property="og:image" content="assets/hero-cylinders.jpg">
+  <meta property="og:description" content="Mais de 26 anos de tradição familiar em Ipatinga e Vale do Aço. Gases industriais, oxigênio medicinal, equipamentos, água com gás e CO₂ para eventos.">
+  <meta property="og:image" content="https://jokipdj.github.io/oxige-gases/assets/hero-cylinders.jpg">
   <meta property="og:image:alt" content="Central de cilindros industriais e medicinais da Oxigê Gases Ltda em Ipatinga - MG">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Oxigê Gases Ltda | Gases Industriais e Medicinais em Ipatinga">
   <meta name="twitter:description" content="Mais de 26 anos de tradição e pronta entrega de gases industriais, oxigênio medicinal e equipamentos no Vale do Aço.">
-  <meta name="twitter:image" content="assets/hero-cylinders.jpg">
+  <meta name="twitter:image" content="https://jokipdj.github.io/oxige-gases/assets/hero-cylinders.jpg">
 
   <!-- Dados Estruturados LocalBusiness (SEO Local) -->
   <script type="application/ld+json">
@@ -35,9 +35,13 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Oxigê Gases Ltda",
-    "description": "Distribuidora de gases industriais, oxigênio medicinal e domiciliar, equipamentos de solda e corte e locação de cilindros em Ipatinga e Vale do Aço.",
-    "image": "assets/logo-oxige.png",
+    "description": "Empresa familiar fundada pelo Sr. José Geraldo em Ipatinga - MG. Distribuidora de gases industriais, oxigênio medicinal e domiciliar, argônio ultra puro, BioCO₂, óxido nitroso, recarga para água com gás, CO₂ para eventos e equipamentos.",
+    "image": "https://jokipdj.github.io/oxige-gases/assets/logo-oxige.png",
     "telephone": "+55 31 3821-6290",
+    "email": "oxigegases@outlook.com",
+    "sameAs": [
+      "https://www.instagram.com/oxigegases/"
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua Caetés, 279",
@@ -77,7 +81,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <!-- Cabeçalho Fixo (Navbar) -->
@@ -158,7 +162,7 @@
   </header>
 
   <main>
-    <!-- 1. Seção Hero (Abertura) -->
+    <!-- 1. Seção Hero (Abertura + Visor Interativo de Operação) -->
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
@@ -167,7 +171,7 @@
           </h1>
 
           <p class="hero__subtitle">
-            Mais de 26 anos de tradição, segurança e agilidade na entrega de cilindros e equipamentos para sua indústria, oficina ou tratamento domiciliar.
+            Mais de 26 anos de tradição familiar, segurança e agilidade na entrega de cilindros e equipamentos para sua indústria, oficina, evento ou tratamento domiciliar.
           </p>
 
           <div class="hero__actions">
@@ -197,34 +201,109 @@
         </div>
 
         <div class="hero__visual">
-          <figure class="hero-media">
-            <img
-              src="assets/hero-cylinders.jpg"
-              alt="Cilindros industriais e medicinais certificados na central de distribuição da Oxigê Gases no bairro Iguaçu, em Ipatinga"
-              class="hero-media__img"
-              width="1344"
-              height="756"
-            >
-          </figure>
+          <div class="hero-showcase" id="heroShowcase">
+            <div class="hero-showcase__stage">
+              <img
+                src="assets/hero-cylinders.jpg"
+                alt="Central de distribuição com cilindros industriais e medicinais certificados da Oxigê Gases"
+                class="hero-showcase__img"
+                id="heroMainImg"
+                width="1344"
+                height="756"
+              >
+              <button
+                type="button"
+                class="media-zoom-btn"
+                id="heroZoomBtn"
+                aria-label="Ampliar foto atual"
+                title="Ampliar imagem"
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="hero-showcase__thumbs" role="tablist" aria-label="Cenas da operação Oxigê Gases">
+              <button
+                type="button"
+                class="hero-thumb is-active"
+                role="tab"
+                aria-selected="true"
+                aria-label="Central de Cilindros"
+                title="Estoque à Pronta Entrega"
+                data-src="assets/hero-cylinders.jpg"
+                data-alt="Central de distribuição com cilindros industriais e medicinais certificados da Oxigê Gases"
+                data-title="Estoque à Pronta Entrega"
+                data-desc="Cilindros industriais e medicinais testados, lacrados e prontos para rota no Vale do Aço."
+                data-category="Gás Industrial"
+              >
+                <img src="assets/hero-cylinders.jpg" alt="" width="120" height="68">
+              </button>
+              <button
+                type="button"
+                class="hero-thumb"
+                role="tab"
+                aria-selected="false"
+                aria-label="Gases Industriais para Solda e Corte"
+                title="Gases para Solda e Corte"
+                data-src="assets/industrial-gas.jpg"
+                data-alt="Soldagem TIG de precisão com argônio e misturas industriais"
+                data-title="Gases para Solda e Corte"
+                data-desc="Argônio, Argônio Ultra Puro, Misturas Ar/CO₂, Acetileno, Nitrogênio e Oxigênio Industrial."
+                data-category="Gás Industrial"
+              >
+                <img src="assets/industrial-gas.jpg" alt="" width="120" height="68">
+              </button>
+              <button
+                type="button"
+                class="hero-thumb"
+                role="tab"
+                aria-selected="false"
+                aria-label="Oxigênio Medicinal Domiciliar"
+                title="Oxigênio Medicinal Domiciliar"
+                data-src="assets/medicinal-oxygen.jpg"
+                data-alt="Cilindro de oxigênio medicinal com manômetro e umidificador para uso domiciliar"
+                data-title="Oxigênio Medicinal Domiciliar"
+                data-desc="Fornecimento seguro com orientação técnica para homecare, clínicas e hospitais."
+                data-category="Gás Medicinal/Domiciliar"
+              >
+                <img src="assets/medicinal-oxygen.jpg" alt="" width="120" height="68">
+              </button>
+              <button
+                type="button"
+                class="hero-thumb"
+                role="tab"
+                aria-selected="false"
+                aria-label="Reguladores e Equipamentos"
+                title="Reguladores e Acessórios"
+                data-src="assets/equipamentos.jpg"
+                data-alt="Reguladores de pressão de latão, maçarico, bicos de corte e mangueiras"
+                data-title="Reguladores e Acessórios"
+                data-desc="Reguladores de pressão, maçaricos, mangueiras, válvulas corta-chama e locação de cilindros."
+                data-category="Equipamentos/Acessórios"
+              >
+                <img src="assets/equipamentos.jpg" alt="" width="120" height="68">
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Seção Nossas Linhas de Produtos (3 Cards) -->
+    <!-- 2. Seção Nossas Linhas de Produtos (3 Cards com zoom & preview) -->
     <section class="section section--alt" id="produtos">
       <div class="container">
-        <div class="section-header section-header--split">
+        <div class="section-header section-header--split" data-reveal>
           <div>
             <h2 class="section-title">Nossas Linhas de Produtos</h2>
             <p class="section-desc">
-              Fornecimento completo com pureza controlada, cilindros testados e orientação técnica para indústria, oficinas e cuidados em casa.
+              Fornecimento completo com pureza controlada, cilindros testados e atendimento especializado para indústria, comércio, eventos e cuidados em casa.
             </p>
           </div>
         </div>
 
         <div class="products-grid">
           <!-- Card 1: Gases Industriais -->
-          <article class="product-card">
+          <article class="product-card" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/industrial-gas.jpg"
@@ -234,6 +313,17 @@
                 width="1344"
                 height="756"
               >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de Gases Industriais"
+                data-src="assets/industrial-gas.jpg"
+                data-title="Gases Industriais"
+                data-desc="Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio, CO₂, BioCO₂ e Misturas Ar/CO₂ para solda MIG/MAG/TIG e oxicorte."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Gases Industriais."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
             </div>
             <div class="product-card__body">
               <div class="product-card__head">
@@ -244,7 +334,7 @@
               </div>
               <h3 class="product-card__title">Gases Industriais</h3>
               <p class="product-card__text">
-                Oxigênio, Argônio, Acetileno, Nitrogênio, CO₂ e Misturas para solda e corte. Foco em oficinas, serralherias e indústrias.
+                Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio, CO₂ e Misturas para solda e corte. Foco em oficinas, serralherias e indústrias.
               </p>
               <ul class="product-card__highlights">
                 <li><i data-lucide="check" aria-hidden="true"></i> Estabilidade de arco na solda MIG, MAG e TIG</li>
@@ -272,7 +362,7 @@
           </article>
 
           <!-- Card 2: Gases Medicinais e Domiciliares -->
-          <article class="product-card">
+          <article class="product-card" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/medicinal-oxygen.jpg"
@@ -282,17 +372,28 @@
                 width="1344"
                 height="756"
               >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de Gases Medicinais e Domiciliares"
+                data-src="assets/medicinal-oxygen.jpg"
+                data-title="Gases Medicinais e Domiciliares"
+                data-desc="Oxigênio Medicinal e Óxido Nitroso (N₂O) com rigor técnico, cilindros higienizados e suporte humanizado para clínicas, hospitais e uso domiciliar."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Gases Medicinais."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
             </div>
             <div class="product-card__body">
               <div class="product-card__head">
                 <span class="product-card__icon" aria-hidden="true">
                   <i data-lucide="heart-pulse"></i>
                 </span>
-                <span class="product-card__tag product-card__tag--cyan">Saúde &amp; Homecare</span>
+                <span class="product-card__tag product-card__tag--accent">Saúde &amp; Homecare</span>
               </div>
               <h3 class="product-card__title">Gases Medicinais e Domiciliares</h3>
               <p class="product-card__text">
-                Oxigênio medicinal com rigor técnico e suporte humanizado para clínicas, hospitais e uso em casa.
+                Oxigênio medicinal e Óxido Nitroso com rigor técnico e suporte humanizado para clínicas, hospitais e uso em casa.
               </p>
               <ul class="product-card__highlights">
                 <li><i data-lucide="check" aria-hidden="true"></i> Cilindros lacrados, higienizados e rastreados</li>
@@ -320,7 +421,7 @@
           </article>
 
           <!-- Card 3: Equipamentos e Acessórios -->
-          <article class="product-card">
+          <article class="product-card" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/equipamentos.jpg"
@@ -330,6 +431,17 @@
                 width="1344"
                 height="756"
               >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de Equipamentos e Acessórios"
+                data-src="assets/equipamentos.jpg"
+                data-title="Equipamentos e Acessórios"
+                data-desc="Reguladores de pressão industriais e medicinais, maçaricos, bicos de corte, mangueiras, válvulas corta-chama, fluxômetros, carrinhos e locação de cilindros."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Equipamentos e Acessórios."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
             </div>
             <div class="product-card__body">
               <div class="product-card__head">
@@ -370,14 +482,114 @@
       </div>
     </section>
 
-    <!-- 3. Seção Aplicações por Gás e Processo (Referência Técnica) -->
-    <section class="section" id="aplicacoes">
+    <!-- 3. Seção Soluções Especiais: Água com Gás, BioCO2 & Eventos (Interativa) -->
+    <section class="section" id="especiais">
       <div class="container">
-        <div class="spec-layout">
+        <div class="spotlight-grid" data-reveal>
+          <div class="spotlight-content">
+            <h2 class="section-title">Soluções em CO₂, Água com Gás e Eventos</h2>
+            <p class="section-desc">
+              Além dos gases industriais e medicinais tradicionais, atendemos clientes residenciais, bares, empresas alimentícias e eventos em todo o Vale do Aço.
+            </p>
+
+            <div class="spotlight-tabs" role="tablist" aria-label="Serviços especiais em CO₂">
+              <button
+                type="button"
+                class="spotlight-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-title="Recarga de Cilindro para Água com Gás"
+                data-text="Enchemos o seu cilindro de CO₂ para máquina gaseificadora de água em casa, escritórios, bares e restaurantes com rapidez e gás de grau alimentício (BioCO₂)."
+                data-img="assets/co2-agua-com-gas.jpg"
+                data-alt="Máquina gaseificadora de água com gás ao lado de cilindro compacto de CO2 alimentício"
+                data-wa="Olá, Oxigê Gases! Gostaria de saber sobre a recarga de cilindro para água com gás."
+              >
+                <span class="spotlight-tab__icon" aria-hidden="true"><i data-lucide="droplets"></i></span>
+                <span>
+                  <strong>Água com Gás (Recarga)</strong>
+                  <small>Enchemos seu cilindro para gaseificadora doméstica ou comercial</small>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="spotlight-tab"
+                role="tab"
+                aria-selected="false"
+                data-title="CO₂ com Pescador e Canhão para Eventos"
+                data-text="Fornecimento de cilindro de CO₂ com tubo pescador para canhões de fumaça/efeito em casamentos, formaturas, aniversários, shows e eventos corporativos."
+                data-img="assets/co2-eventos.jpg"
+                data-alt="Canhões de CO2 disparando efeito de fumaça branca em festa de formatura e casamento"
+                data-wa="Olá, Oxigê Gases! Gostaria de orçamento para cilindro de CO₂ com pescador / canhão para evento."
+              >
+                <span class="spotlight-tab__icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+                <span>
+                  <strong>Eventos e Canhão de CO₂</strong>
+                  <small>Cilindro de CO₂ com pescador para casamentos, formaturas e festas</small>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="spotlight-tab"
+                role="tab"
+                aria-selected="false"
+                data-title="BioCO₂ Alimentício e Gases Especiais"
+                data-text="Fornecimento de BioCO₂ com padrão de pureza para bebidas e chopeiras, além de Argônio Ultra Puro para soldagens especiais e Óxido Nitroso (N₂O)."
+                data-img="assets/bioco2-especiais.jpg"
+                data-alt="Cilindros de CO2 grau alimentício conectados a linhas de aço inox e reguladores de pressão para bebidas"
+                data-wa="Olá, Oxigê Gases! Gostaria de orçamento para BioCO₂ / Argônio Ultra Puro / Óxido Nitroso."
+              >
+                <span class="spotlight-tab__icon" aria-hidden="true"><i data-lucide="flask-conical"></i></span>
+                <span>
+                  <strong>BioCO₂ e Gases Especiais</strong>
+                  <small>BioCO₂ grau alimentício, Argônio Ultra Puro e Óxido Nitroso (N₂O)</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="spotlight-viewer">
+            <div class="spotlight-viewer__media">
+              <img
+                src="assets/co2-agua-com-gas.jpg"
+                alt="Máquina gaseificadora de água com gás ao lado de cilindro compacto de CO2 alimentício"
+                class="spotlight-viewer__img"
+                id="spotlightImg"
+                loading="lazy"
+                width="1344"
+                height="756"
+              >
+            </div>
+            <div class="spotlight-viewer__body">
+              <h3 class="spotlight-viewer__title" id="spotlightTitle">Recarga de Cilindro para Água com Gás</h3>
+              <p class="spotlight-viewer__text" id="spotlightText">
+                Enchemos o seu cilindro de CO₂ para máquina gaseificadora de água em casa, escritórios, bares e restaurantes com rapidez e gás de grau alimentício (BioCO₂).
+              </p>
+              <a
+                href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20saber%20sobre%20a%20recarga%20de%20cilindro%20para%20%C3%A1gua%20com%20g%C3%A1s."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp"
+                id="spotlightWaBtn"
+              >
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <span>Consultar no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Seção Especificação por Aplicação (Tabela Técnica) -->
+    <section class="section section--alt" id="aplicacoes">
+      <div class="container">
+        <div class="spec-layout" data-reveal>
           <div class="spec-layout__intro">
             <h2 class="section-title">Especificação por aplicação</h2>
             <p class="section-desc">
-              Cada gás é entregue com válvula padronizada, identificação técnica e lacre de segurança para evitar paradas em campo ou no atendimento clínico.
+              Cada gás é entregue com válvula padronizada, identificação técnica e lacre de segurança para evitar paradas na produção, no evento ou no atendimento clínico.
             </p>
             <a href="#orcamento" class="spec-layout__link quote-trigger" data-category="Gás Industrial">
               <span>Consultar disponibilidade imediata</span>
@@ -396,8 +608,8 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Oxigênio Medicinal</strong></td>
-                  <td>Oxigenoterapia domiciliar, clínicas e ambulâncias</td>
+                  <td><strong>Oxigênio Medicinal &amp; N₂O</strong></td>
+                  <td>Oxigenoterapia domiciliar, clínicas, odontologia e hospitais</td>
                   <td>Venda, recarga e locação</td>
                 </tr>
                 <tr>
@@ -406,14 +618,14 @@
                   <td>Pronta entrega</td>
                 </tr>
                 <tr>
-                  <td><strong>Argônio e Misturas (Ar + CO₂)</strong></td>
-                  <td>Soldagem TIG e MIG/MAG em aço carbono e inox</td>
+                  <td><strong>Argônio, Ultra Puro e Ar + CO₂</strong></td>
+                  <td>Soldagem TIG e MIG/MAG em aço carbono, inox e alumínio</td>
                   <td>Cilindros industriais</td>
                 </tr>
                 <tr>
-                  <td><strong>Nitrogênio e CO₂</strong></td>
-                  <td>Purga, pressurização de linhas e soldagem</td>
-                  <td>Cilindros sob demanda</td>
+                  <td><strong>BioCO₂, CO₂ e Nitrogênio</strong></td>
+                  <td>Água com gás, chopeiras, eventos (pescador), purga e pressurização</td>
+                  <td>Recarga e locação</td>
                 </tr>
               </tbody>
             </table>
@@ -422,17 +634,17 @@
       </div>
     </section>
 
-    <!-- 4. Seção Calculadora de Autonomia (Oxigênio Medicinal) -->
-    <section class="section section--alt" id="calculadora">
+    <!-- 5. Seção Calculadora de Autonomia (Oxigênio Medicinal) -->
+    <section class="section" id="calculadora">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <h2 class="section-title">Calculadora de Autonomia (Oxigênio Medicinal)</h2>
           <p class="section-desc">
             Calcule em tempo real quanto tempo o seu cilindro ainda vai durar considerando a reserva técnica de segurança e planeje a reposição.
           </p>
         </div>
 
-        <div class="calculator-shell">
+        <div class="calculator-shell" data-reveal>
           <!-- Lado Esquerdo: Dados do Cilindro -->
           <div class="calc-panel calc-panel--inputs">
             <div class="calc-panel__header">
@@ -599,19 +811,19 @@
       </div>
     </section>
 
-    <!-- 5. Seção Tabela Comparativa de Cilindros Medicinais -->
-    <section class="section" id="tamanhos">
+    <!-- 6. Seção Comparativo Rápido de Cilindros Medicinais -->
+    <section class="section section--alt" id="tamanhos">
       <div class="container">
-        <div class="section-header section-header--split">
+        <div class="section-header section-header--split" data-reveal>
           <div>
             <h2 class="section-title">Comparativo rápido de cilindros medicinais</h2>
             <p class="section-desc">
-              Referência considerando cilindro cheio a 200 kgf/cm², reserva residual de 10 kgf/cm² (190 kgf/cm² úteis) e fluxo de 2 L/min.
+              Referência considerando cilindro cheio a 200 kgf/cm², reserva residual de 10 kgf/cm² (190 kgf/cm² úteis) e fluxo de 2 L/min. Clique em um tamanho para simular acima.
             </p>
           </div>
         </div>
 
-        <div class="capacity-grid">
+        <div class="capacity-grid" data-reveal>
           <button type="button" class="capacity-row cylinder-preset" data-volume="7">
             <span class="capacity-row__size">1 m³</span>
             <span class="capacity-row__meta">7 L hidráulicos • 1.330 L úteis</span>
@@ -641,18 +853,18 @@
       </div>
     </section>
 
-    <!-- 6. Seção Por que escolher a Oxigê Gases? (Autoridade e Normas Técnicas) -->
-    <section class="section section--navy" id="diferenciais">
+    <!-- 7. Seção Por que escolher a Oxigê Gases? (Tradição Familiar & Autoridade) -->
+    <section class="section section--brand" id="diferenciais">
       <div class="container">
-        <div class="authority-layout">
+        <div class="authority-layout" data-reveal>
           <div class="authority-lead">
             <h2 class="section-title authority-lead__title">Por que escolher a Oxigê Gases?</h2>
             <p class="authority-lead__desc">
-              Estrutura própria no bairro Iguaçu e conformidade rigorosa com normas da ABNT, ANVISA e Inmetro para sua empresa ou tratamento domiciliar.
+              Empresa familiar fundada pelo Sr. José Geraldo, com estrutura própria no bairro Iguaçu e conformidade rigorosa com normas da ABNT, ANVISA e Inmetro.
             </p>
             <div class="authority-stat">
               <strong class="authority-stat__num">26 anos</strong>
-              <span class="authority-stat__text">Atuação contínua em Ipatinga e Vale do Aço desde 2000</span>
+              <span class="authority-stat__text">Tradição familiar em Ipatinga e Vale do Aço desde 2000</span>
             </div>
           </div>
 
@@ -662,9 +874,9 @@
                 <i data-lucide="landmark"></i>
               </div>
               <div>
-                <h3 class="authority-item__title">Tradição desde 2000</h3>
+                <h3 class="authority-item__title">Tradição familiar desde 2000</h3>
                 <p class="authority-item__text">
-                  26 anos de atuação sólida no bairro Iguaçu, em Ipatinga, com atendimento próximo e equipe especializada.
+                  Fundada pelo Sr. José Geraldo no bairro Iguaçu, em Ipatinga, com atendimento direto, honesto e equipe especializada há 26 anos.
                 </p>
               </div>
             </article>
@@ -676,7 +888,7 @@
               <div>
                 <h3 class="authority-item__title">Pronta Entrega no Vale do Aço</h3>
                 <p class="authority-item__text">
-                  Logística ágil para sua empresa ou tratamento não parar, cobrindo Ipatinga, Coronel Fabriciano, Timóteo e Santana do Paraíso.
+                  Logística ágil para sua empresa, evento ou tratamento não parar, atendendo Ipatinga, Coronel Fabriciano, Timóteo e Santana do Paraíso.
                 </p>
               </div>
             </article>
@@ -697,14 +909,14 @@
       </div>
     </section>
 
-    <!-- 7. Seção Cobertura Regional e Modalidades de Atendimento -->
+    <!-- 8. Seção Cobertura Regional e Modalidades -->
     <section class="section" id="cobertura">
       <div class="container">
-        <div class="coverage-grid">
+        <div class="coverage-grid" data-reveal>
           <div class="coverage-block">
             <h2 class="section-title">Cidades atendidas no Vale do Aço</h2>
             <p class="section-desc">
-              Rotas diárias saindo da Rua Caetés, 279, no bairro Iguaçu, para agilizar entregas industriais e recargas residenciais.
+              Rotas diárias saindo da Rua Caetés, 279, no bairro Iguaçu, para agilizar entregas industriais, recargas residenciais e pedidos de eventos.
             </p>
             <ul class="city-list">
               <li><i data-lucide="map-pin" aria-hidden="true"></i> <span>Ipatinga (todos os bairros e distrito industrial)</span></li>
@@ -719,11 +931,11 @@
             <dl class="service-modes">
               <div class="service-modes__item">
                 <dt>Troca e recarga de cilindros</dt>
-                <dd>Reposição rápida de cilindros vazios por unidades lacradas e conferidas.</dd>
+                <dd>Reposição rápida de gases industriais, medicinais e recarga de CO₂ para água com gás.</dd>
               </div>
               <div class="service-modes__item">
-                <dt>Locação para uso domiciliar ou obra</dt>
-                <dd>Disponibilização temporária de cilindros com regulador e acessórios.</dd>
+                <dt>Locação para tratamento domiciliar, obra ou eventos</dt>
+                <dd>Disponibilização temporária de cilindros com regulador, acessórios ou cilindro com pescador para CO₂.</dd>
               </div>
               <div class="service-modes__item">
                 <dt>Retirada no balcão (Bairro Iguaçu)</dt>
@@ -735,10 +947,10 @@
       </div>
     </section>
 
-    <!-- 8. Seção Orçamento Rápido (Formulário WhatsApp) -->
+    <!-- 9. Seção Orçamento Rápido (Formulário WhatsApp) -->
     <section class="section section--alt" id="orcamento">
       <div class="container">
-        <div class="quote-wrapper">
+        <div class="quote-wrapper" data-reveal>
           <div class="quote-info">
             <h2 class="section-title">Orçamento Rápido no WhatsApp</h2>
             <p class="quote-info__text">
@@ -800,6 +1012,7 @@
                     <option value="Gás Industrial">Gás Industrial</option>
                     <option value="Gás Medicinal/Domiciliar">Gás Medicinal/Domiciliar</option>
                     <option value="Equipamentos/Acessórios">Equipamentos/Acessórios</option>
+                    <option value="Recarga Água com Gás / CO₂ Eventos">Recarga Água com Gás / CO₂ Eventos</option>
                     <option value="Locação de Cilindro">Locação de Cilindro</option>
                     <option value="Outro">Outro</option>
                   </select>
@@ -854,7 +1067,7 @@
           </div>
 
           <p class="footer__lead">
-            Fornecimento confiável de gases industriais, oxigênio medicinal e equipamentos em Ipatinga e em todo o Vale do Aço desde 2000.
+            Empresa familiar fundada pelo Sr. José Geraldo há mais de 26 anos. Fornecimento confiável de gases industriais, oxigênio medicinal, CO₂ e equipamentos em Ipatinga e todo o Vale do Aço.
           </p>
 
           <ul class="footer__contacts">
@@ -871,7 +1084,8 @@
                 <strong>Contatos</strong>
                 <span>
                   Telefone fixo: <a href="tel:+553138216290">(31) 3821-6290</a><br>
-                  WhatsApp: <a href="https://wa.me/5531986494668" target="_blank" rel="noopener noreferrer">(31) 98649-4668</a>
+                  WhatsApp: <a href="https://wa.me/5531986494668" target="_blank" rel="noopener noreferrer">(31) 98649-4668</a><br>
+                  E-mail: <a href="mailto:oxigegases@outlook.com">oxigegases@outlook.com</a>
                 </span>
               </div>
             </li>
@@ -880,6 +1094,15 @@
               <div>
                 <strong>Horário de Funcionamento</strong>
                 <span>Segunda a sexta das 07h30 às 17h30</span>
+              </div>
+            </li>
+            <li>
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <div>
+                <strong>Redes Sociais</strong>
+                <span>
+                  <a href="https://www.instagram.com/oxigegases/" target="_blank" rel="noopener noreferrer">@oxigegases no Instagram</a>
+                </span>
               </div>
             </li>
           </ul>
@@ -914,6 +1137,33 @@
     </div>
   </footer>
 
+  <!-- Lightbox Modal para Visualização Ampliada de Imagens -->
+  <div class="lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Fechar visualização">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <div class="lightbox__media">
+        <img src="assets/hero-cylinders.jpg" alt="" id="lightboxImg">
+      </div>
+      <div class="lightbox__body">
+        <h3 class="lightbox__title" id="lightboxTitle">Oxigê Gases</h3>
+        <p class="lightbox__desc" id="lightboxDesc"></p>
+        <a
+          href="https://wa.me/5531986494668"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+          id="lightboxWaBtn"
+        >
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>Solicitar Orçamento no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Botão Flutuante do WhatsApp -->
   <a
     href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento."
@@ -930,6 +1180,6 @@
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Script principal -->
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
