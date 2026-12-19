@@ -1,0 +1,1658 @@
+/* ==========================================================
+   Oxigê Gases Ltda — Folha de Estilos Principal (Mobile-First)
+   ========================================================== */
+
+:root {
+  --color-navy: #0F2942;
+  --color-navy-dark: #0A1E31;
+  --color-navy-soft: #173B5E;
+  --color-cyan: #0284C7;
+  --color-cyan-dark: #0369A1;
+  --color-cyan-light: #E0F2FE;
+  --color-white: #FFFFFF;
+  --color-ice: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-text: #1E293B;
+  --color-text-muted: #475569;
+  --color-text-light: #475569;
+
+  /* Exclusivo para botões de ação WhatsApp com contraste >= 4.5:1 */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5B;
+  --color-whatsapp-text: #052E16;
+
+  /* Alerta suave âmbar para nível baixo */
+  --color-amber-bg: #FFFBEB;
+  --color-amber-border: #F59E0B;
+  --color-amber-text: #92400E;
+  --color-amber-badge: #FEF3C7;
+
+  --color-danger: #DC2626;
+
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 41, 66, 0.08);
+  --shadow-lg: 0 18px 42px rgba(15, 41, 66, 0.11);
+
+  --navbar-height: 74px;
+  --transition: 0.2s ease;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+p {
+  margin: 0;
+}
+
+ul, dl, dd, dt {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Âncoras compensam o cabeçalho fixo */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--navbar-height) + 14px);
+}
+
+/* Foco visível acessível */
+:focus-visible {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ==========================================================
+   Botões
+   ========================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.78rem 1.3rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+  text-align: center;
+  white-space: normal;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn--sm {
+  padding: 0.58rem 0.95rem;
+  font-size: 0.875rem;
+}
+
+.btn--lg {
+  padding: 0.92rem 1.45rem;
+  font-size: 1rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Botão WhatsApp (#25D366 exclusivo para ações) */
+.btn--whatsapp {
+  background-color: var(--color-whatsapp);
+  color: var(--color-whatsapp-text);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.24);
+}
+
+.btn--whatsapp:hover {
+  background-color: var(--color-whatsapp-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.34);
+}
+
+.btn--whatsapp:active {
+  transform: translateY(0);
+}
+
+/* Botão Secundário (Hero) */
+.btn--secondary {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-navy);
+  background-color: var(--color-ice);
+}
+
+/* ==========================================================
+   Cabeçalho Fixo (Navbar)
+   ========================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: var(--navbar-height);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__inner {
+  min-height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.brand__logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.brand__title {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-navy);
+}
+
+.brand__subtitle {
+  font-size: clamp(0.68rem, 1vw, 0.74rem);
+  font-weight: 600;
+  color: var(--color-cyan-dark);
+  margin-top: 2px;
+}
+
+.nav {
+  display: none;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.navbar__cta {
+  display: none;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.menu-toggle__icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon-open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon-close {
+  display: block;
+}
+
+/* Menu Mobile Drawer */
+.mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 0 1.5rem;
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-drawer__link {
+  display: block;
+  padding: 0.8rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.mobile-drawer__link:hover {
+  background-color: var(--color-ice);
+  color: var(--color-cyan-dark);
+}
+
+/* ==========================================================
+   Hero (Abertura)
+   ========================================================== */
+.hero {
+  position: relative;
+  padding: 2.25rem 0 2.75rem;
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-ice) 100%);
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+.hero__title {
+  font-size: clamp(1.38rem, 1.15rem + 1.55vw, 2.08rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--color-navy);
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  font-size: 1.02rem;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+.hero__trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.trust-sep {
+  color: var(--color-cyan);
+}
+
+.hero__visual {
+  min-width: 0;
+}
+
+.hero-media {
+  margin: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  background-color: var(--color-slate-100);
+}
+
+.hero-media__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* ==========================================================
+   Seções Genéricas e Cabeçalhos
+   ========================================================== */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section--alt {
+  background-color: var(--color-ice);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section--navy {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.section-header--split {
+  max-width: 760px;
+  margin: 0 0 2rem;
+  text-align: left;
+}
+
+.section-title {
+  font-size: clamp(1.28rem, 1.05rem + 1.6vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================
+   Nossas Linhas de Produtos (3 Cards)
+   ========================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #CBD5E1;
+}
+
+.product-card__media {
+  overflow: hidden;
+  background-color: var(--color-slate-100);
+}
+
+.product-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem;
+}
+
+.product-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.product-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-cyan-light);
+  color: var(--color-cyan-dark);
+  flex-shrink: 0;
+}
+
+.product-card__tag {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background-color: var(--color-slate-100);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.product-card__tag--cyan {
+  background-color: var(--color-cyan-light);
+  color: var(--color-cyan-dark);
+}
+
+.product-card__title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+}
+
+.product-card__text {
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+}
+
+.product-card__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-slate-100);
+}
+
+.product-card__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.product-card__highlights svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-cyan-dark);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.product-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.product-card__form-link {
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-cyan-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.product-card__form-link:hover {
+  color: var(--color-navy);
+}
+
+/* ==========================================================
+   Especificações por Aplicação (Tabela Técnica)
+   ========================================================== */
+.spec-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.spec-layout__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--color-cyan-dark);
+}
+
+.spec-layout__link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.spec-layout__link:hover {
+  text-decoration: underline;
+}
+
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.spec-table thead th {
+  background-color: var(--color-ice);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.spec-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.spec-table td strong {
+  color: var(--color-navy);
+}
+
+/* ==========================================================
+   Calculadora de Autonomia (Oxigênio Medicinal)
+   ========================================================== */
+.calculator-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.calc-panel {
+  min-width: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-panel--inputs {
+  background-color: var(--color-white);
+}
+
+.calc-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calc-panel__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.calc-panel__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.calc-panel__subtitle {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.calc-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.cylinder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.cylinder-pill {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-ice);
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.cylinder-pill:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan-dark);
+}
+
+.cylinder-pill.is-active {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Campos de Formulário Compartilhados */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.form-label {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.form-hint {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-cyan-dark);
+}
+
+.form-control {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0.65rem 0.95rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.form-control--center {
+  text-align: center;
+  padding-right: 4rem;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+select.form-control,
+.select-wrap .form-control,
+.select-wrap select {
+  padding-right: 0.95rem;
+  cursor: pointer;
+}
+
+/* Controle -10 / +10 para pressão */
+.stepper-control {
+  display: grid;
+  grid-template-columns: minmax(46px, 58px) minmax(0, 1fr) minmax(46px, 58px);
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.stepper-btn {
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-ice);
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.stepper-btn:hover {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.stepper-btn:active {
+  transform: scale(0.97);
+}
+
+.stepper-input-wrap,
+.input-with-unit {
+  position: relative;
+  min-width: 0;
+}
+
+.input-with-unit .form-control {
+  padding-right: 4.2rem;
+}
+
+.input-unit {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  pointer-events: none;
+}
+
+.pressure-meter {
+  height: 7px;
+  border-radius: 999px;
+  background-color: #E2E8F0;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.pressure-meter__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981 0%, var(--color-cyan) 100%);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.field-caption {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+/* Card de Resultado da Calculadora */
+.calc-panel--result {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-width: 1.5px;
+  border-color: #BAE6FD;
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.calc-panel--result.is-low {
+  border-color: var(--color-amber-border);
+  background: linear-gradient(180deg, var(--color-amber-bg) 0%, #FFFFFF 100%);
+}
+
+.calc-result__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.calc-result__label {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-navy);
+}
+
+.calc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--color-cyan-light);
+  color: var(--color-cyan-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.calc-status-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.calc-panel--result.is-low .calc-status-badge {
+  background-color: var(--color-amber-badge);
+  color: var(--color-amber-text);
+}
+
+.calc-result__main {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.calc-result__time {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.85rem);
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.calc-panel--result.is-low .calc-result__time {
+  color: var(--color-amber-text);
+}
+
+.calc-result__days {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-cyan-dark);
+}
+
+.calc-panel--result.is-low .calc-result__days {
+  color: var(--color-amber-text);
+}
+
+.calc-result__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr));
+  gap: 0.75rem;
+}
+
+.calc-metric {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.calc-metric__label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.2rem;
+}
+
+.calc-metric__value {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--color-navy);
+}
+
+.calc-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.calc-alert--ok {
+  background-color: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+}
+
+.calc-alert--low {
+  background-color: var(--color-amber-badge);
+  border: 1px solid var(--color-amber-border);
+  color: var(--color-amber-text);
+}
+
+.calc-alert[hidden] {
+  display: none;
+}
+
+.calc-alert svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.calc-disclaimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  font-size: 0.84rem;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.calc-disclaimer svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-cyan-dark);
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   Comparativo de Cilindros Medicinais
+   ========================================================== */
+.capacity-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.capacity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.capacity-row:hover {
+  border-color: var(--color-cyan);
+  background-color: var(--color-ice);
+  transform: translateY(-1px);
+}
+
+.capacity-row__size {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  min-width: 64px;
+}
+
+.capacity-row__meta {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  flex: 1 1 200px;
+}
+
+.capacity-row__time {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-cyan-dark);
+}
+
+/* ==========================================================
+   Por que escolher a Oxigê Gases? (Autoridade Assimétrica)
+   ========================================================== */
+.authority-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.authority-lead__title {
+  color: var(--color-white);
+}
+
+.authority-lead__desc {
+  color: #CBD5E1;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.authority-stat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #38BDF8;
+}
+
+.authority-stat__num {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--color-white);
+}
+
+.authority-stat__text {
+  font-size: 0.88rem;
+  color: #CBD5E1;
+}
+
+.authority-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.authority-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.authority-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #7DD3FC;
+  flex-shrink: 0;
+}
+
+.authority-item__title {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.authority-item__text {
+  color: #CBD5E1;
+  font-size: 0.94rem;
+}
+
+/* ==========================================================
+   Cobertura Regional e Modalidades
+   ========================================================== */
+.coverage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.city-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.city-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.city-list svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-cyan-dark);
+  flex-shrink: 0;
+}
+
+.coverage-block--card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ice);
+  border: 1px solid var(--color-border);
+}
+
+.coverage-block__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 1.1rem;
+}
+
+.service-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.service-modes__item dt {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--color-navy);
+  margin-bottom: 0.2rem;
+}
+
+.service-modes__item dd {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================
+   Orçamento Rápido (Formulário WhatsApp)
+   ========================================================== */
+.quote-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.quote-info__text {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  max-width: 50ch;
+}
+
+.quote-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quote-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.quote-benefits__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-cyan-dark);
+  flex-shrink: 0;
+}
+
+.quote-benefits strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-navy);
+}
+
+.quote-benefits span {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.quote-benefits a {
+  color: var(--color-cyan-dark);
+  font-weight: 600;
+}
+
+.quote-benefits a:hover {
+  text-decoration: underline;
+}
+
+.quote-card {
+  min-width: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: var(--shadow-md);
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.form-error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-danger);
+  min-height: 1.1em;
+}
+
+.quote-form__feedback {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.quote-form__feedback[hidden] {
+  display: none;
+}
+
+.quote-lgpd {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-light);
+}
+
+.quote-lgpd svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-cyan-dark);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   Rodapé (Footer) e Mapa
+   ========================================================== */
+.footer {
+  background-color: var(--color-navy-dark);
+  color: #E2E8F0;
+  padding: 3.5rem 0 4.75rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer__logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.footer__logo-img {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer__lead {
+  margin: 1rem 0 1.5rem;
+  color: #CBD5E1;
+  font-size: 0.95rem;
+  max-width: 48ch;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer__contacts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer__contacts svg {
+  width: 20px;
+  height: 20px;
+  color: #38BDF8;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.footer__contacts strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  color: var(--color-white);
+}
+
+.footer__contacts span {
+  font-size: 0.9rem;
+  color: #CBD5E1;
+}
+
+.footer__contacts a {
+  color: #7DD3FC;
+  font-weight: 600;
+}
+
+.footer__contacts a:hover {
+  text-decoration: underline;
+}
+
+.map-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--color-navy);
+  height: 290px;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.footer__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #7DD3FC;
+}
+
+.footer__map-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.footer__map-link:hover {
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  color: #CBD5E1;
+}
+
+/* ==========================================================
+   Botão Flutuante do WhatsApp
+   ========================================================== */
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-whatsapp);
+  color: var(--color-whatsapp-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 26px rgba(15, 41, 66, 0.28);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--color-whatsapp-hover);
+  transform: translateY(-2px);
+}
+
+.whatsapp-float svg {
+  width: 22px;
+  height: 22px;
+}
+
+.whatsapp-float__label {
+  display: none;
+}
+
+/* ==========================================================
+   Media Queries (Tablet & Desktop)
+   ========================================================== */
+@media (min-width: 640px) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .whatsapp-float__label {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 4.25rem 0;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spec-layout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.5rem;
+  }
+
+  .calculator-shell {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .authority-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+  }
+
+  .coverage-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .quote-wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.75rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav__link {
+    font-family: var(--font-heading);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .nav__link:hover {
+    color: var(--color-cyan-dark);
+    border-bottom-color: var(--color-cyan-dark);
+  }
+
+  .navbar__cta {
+    display: inline-flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.24fr 0.76fr;
+    gap: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
