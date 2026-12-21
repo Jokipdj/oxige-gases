@@ -1,7 +1,7 @@
 /**
  * Oxigê Gases Ltda — Script Principal
- * Interações: Visor Hero, Lightbox, Tabs CO₂/Eventos, Scroll Reveal,
- * Menu Mobile, Calculadora de Autonomia e Orçamento WhatsApp
+ * Interações: Visor Hero, Lightbox, Filtros de Catálogo, Tabs CO₂/Eventos,
+ * Scroll Reveal, Scroll-Spy, Busca de Cidades, Calculadora Medicinal e Orçamento WhatsApp
  */
 (function () {
   'use strict';
@@ -26,6 +26,13 @@
 
   function formatIntBR(value) {
     return Math.round(value).toLocaleString('pt-BR');
+  }
+
+  function normalizeText(value) {
+    return String(value || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
   }
 
   function initIcons() {
@@ -67,14 +74,74 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
 
     targets.forEach((el) => observer.observe(el));
   }
 
   /**
-   * Modal Lightbox para ampliar fotos dos produtos e do Hero.
+   * Scroll-Spy no menu superior e controle do botão Voltar ao Topo.
+   */
+  function initScrollSpyAndBackToTop() {
+    const navLinks = Array.from(document.querySelectorAll('.nav__link'));
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    const trackedSections = navLinks
+      .map((link) => {
+        const href = link.getAttribute('href') || '';
+        const target = href.startsWith('#') ? document.querySelector(href) : null;
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    function updateOnScroll() {
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      if (backToTopBtn) {
+        backToTopBtn.hidden = scrollY < 500;
+      }
+
+      if (!trackedSections.length) return;
+
+      const anchorOffset = 140;
+      let current = null;
+
+      trackedSections.forEach(({ link, target }) => {
+        const top = target.getBoundingClientRect().top + scrollY;
+        if (scrollY + anchorOffset >= top) {
+          current = link;
+        }
+      });
+
+      // Garante destaque em Localização ao chegar no final da página
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        current = trackedSections[trackedSections.length - 1].link;
+      }
+
+      navLinks.forEach((link) => {
+        const isActive = link === current;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    updateOnScroll();
+  }
+
+  /**
+   * Modal Lightbox para ampliar fotos dos produtos, Hero e CO₂.
    */
   function initLightbox() {
     const lightbox = document.getElementById('mediaLightbox');
@@ -121,7 +188,6 @@
       }
     });
 
-    // Triggers dos cards de produto (botão ampliar + clique na própria imagem)
     document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
       const payload = {
         src: btn.getAttribute('data-src'),
@@ -143,7 +209,7 @@
   }
 
   /**
-   * Visor interativo do Hero com crossfade suave, miniaturas e rotação opcional.
+   * Visor interativo do Hero com crossfade suave, miniaturas e rotação automática.
    */
   function initHeroShowcase(lightboxApi) {
     const showcase = document.getElementById('heroShowcase');
@@ -236,21 +302,54 @@
   }
 
   /**
+   * Filtros instantâneos por categoria no catálogo de produtos.
+   */
+  function initCatalogFilters() {
+    const filterButtons = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('#productsGrid .product-card');
+    if (!filterButtons.length || !cards.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+
+        filterButtons.forEach((b) => {
+          const isMatch = b === btn;
+          b.classList.toggle('is-active', isMatch);
+          b.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        cards.forEach((card) => {
+          const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+          const show = filter === 'all' || categories.includes(filter);
+          card.classList.toggle('is-filtered-out', !show);
+          if (show) {
+            card.classList.add('is-visible');
+          }
+        });
+      });
+    });
+  }
+
+  /**
    * Tabs interativas da seção Soluções Especiais (Água com Gás, Eventos e BioCO₂).
    */
-  function initSpotlightTabs() {
-    const tabs = document.querySelectorAll('.spotlight-tab');
+  function initSpotlightTabs(lightboxApi) {
+    const tabs = Array.from(document.querySelectorAll('.spotlight-tab'));
     const imgEl = document.getElementById('spotlightImg');
+    const zoomBtn = document.getElementById('spotlightZoomBtn');
     const titleEl = document.getElementById('spotlightTitle');
     const textEl = document.getElementById('spotlightText');
     const waBtn = document.getElementById('spotlightWaBtn');
 
     if (!tabs.length || !imgEl || !titleEl || !textEl || !waBtn) return;
 
+    let activeTab = tabs[0];
     let switchTimer = null;
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
+        activeTab = tab;
         tabs.forEach((t) => {
           const isMatch = t === tab;
           t.classList.toggle('is-active', isMatch);
@@ -278,6 +377,58 @@
         }
       });
     });
+
+    if (zoomBtn && lightboxApi) {
+      const openSpotlightLightbox = () => {
+        lightboxApi.openLightbox(
+          {
+            src: activeTab.getAttribute('data-img'),
+            alt: activeTab.getAttribute('data-alt'),
+            title: activeTab.getAttribute('data-title'),
+            desc: activeTab.getAttribute('data-text'),
+            waText: activeTab.getAttribute('data-wa')
+          },
+          zoomBtn
+        );
+      };
+
+      zoomBtn.addEventListener('click', openSpotlightLightbox);
+      imgEl.style.cursor = 'zoom-in';
+      imgEl.addEventListener('click', openSpotlightLightbox);
+    }
+  }
+
+  /**
+   * Busca rápida de cidades atendidas na seção de cobertura.
+   */
+  function initCitySearch() {
+    const input = document.getElementById('citySearchInput');
+    const listItems = Array.from(document.querySelectorAll('#cityList li'));
+    const fallbackBox = document.getElementById('cityFallback');
+    const fallbackBtn = document.getElementById('cityFallbackBtn');
+
+    if (!input || !listItems.length || !fallbackBox || !fallbackBtn) return;
+
+    function filterCities() {
+      const rawQuery = input.value.trim();
+      const query = normalizeText(rawQuery);
+      let visibleCount = 0;
+
+      listItems.forEach((item) => {
+        const keywords = normalizeText(item.getAttribute('data-city') || item.textContent);
+        const match = !query || keywords.includes(query);
+        item.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+
+      fallbackBox.hidden = visibleCount > 0;
+      const cityLabel = rawQuery ? ` para ${rawQuery}` : '';
+      fallbackBtn.href = buildWhatsAppUrl(
+        `Olá, Oxigê Gases! Gostaria de consultar o atendimento e entrega${cityLabel}.`
+      );
+    }
+
+    input.addEventListener('input', filterCities);
   }
 
   /**
@@ -365,6 +516,8 @@
 
     const pressurePercentHint = document.getElementById('pressurePercentHint');
     const pressureMeterFill = document.getElementById('pressureMeterFill');
+    const cylinderGaugeFill = document.getElementById('cylinderGaugeFill');
+    const cylinderGaugePct = document.getElementById('cylinderGaugePct');
 
     const resultCard = document.getElementById('calcResultCard');
     const timeDisplay = document.getElementById('calcTimeDisplay');
@@ -440,6 +593,12 @@
       const pressurePct = clamp(Math.round((pressure / 200) * 100), 0, 100);
       if (pressurePercentHint) {
         pressurePercentHint.textContent = `${pressurePct}% da carga`;
+      }
+      if (cylinderGaugeFill) {
+        cylinderGaugeFill.style.height = `${pressurePct}%`;
+      }
+      if (cylinderGaugePct) {
+        cylinderGaugePct.textContent = `${pressurePct}%`;
       }
 
       const isLow = pressure <= 50 || autonomyMinutes < 360;
@@ -539,11 +698,26 @@
   }
 
   /**
-   * Formulário de Orçamento Rápido -> Validação dos 3 campos e abertura do WhatsApp.
+   * Formulário de Orçamento Rápido -> Validação dos 3 campos, chips opcionais e abertura do WhatsApp.
    */
   function initQuoteForm() {
     const form = document.getElementById('quoteForm');
     if (!form) return;
+
+    const chips = Array.from(form.querySelectorAll('.quote-chip'));
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const group = chip.getAttribute('data-group');
+        if (group === 'urgency') {
+          chip.classList.toggle('is-active');
+        } else if (group) {
+          chips
+            .filter((c) => c.getAttribute('data-group') === group)
+            .forEach((c) => c.classList.toggle('is-active', c === chip));
+        }
+      });
+    });
 
     const fields = [
       {
@@ -603,11 +777,21 @@
       const need = fields[1].input.value.trim();
       const location = fields[2].input.value.trim();
 
+      const activeDetails = chips
+        .filter((chip) => chip.classList.contains('is-active'))
+        .map((chip) => chip.getAttribute('data-value'))
+        .filter(Boolean);
+
+      const detailsLine = activeDetails.length
+        ? `\n• Detalhes: ${activeDetails.join(' | ')}`
+        : '';
+
       const waMessage =
         `Olá, Oxigê Gases! Gostaria de solicitar um orçamento rápido:\n` +
         `• Nome / Empresa: ${name}\n` +
         `• Necessidade: ${need}\n` +
-        `• Bairro / Cidade: ${location}`;
+        `• Bairro / Cidade: ${location}` +
+        detailsLine;
 
       const url = buildWhatsAppUrl(waMessage);
       window.open(url, '_blank', 'noopener,noreferrer');
@@ -625,9 +809,12 @@
     initIcons();
     initFooterYear();
     initScrollReveal();
+    initScrollSpyAndBackToTop();
     const lightboxApi = initLightbox();
     initHeroShowcase(lightboxApi);
-    initSpotlightTabs();
+    initCatalogFilters();
+    initSpotlightTabs(lightboxApi);
+    initCitySearch();
     initMobileMenu();
     initProductQuoteTriggers();
     initOxygenCalculator();

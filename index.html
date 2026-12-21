@@ -81,7 +81,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <!-- Cabeçalho Fixo (Navbar) -->
@@ -234,9 +234,8 @@
                 data-alt="Central de distribuição com cilindros industriais e medicinais certificados da Oxigê Gases"
                 data-title="Estoque à Pronta Entrega"
                 data-desc="Cilindros industriais e medicinais testados, lacrados e prontos para rota no Vale do Aço."
-                data-category="Gás Industrial"
               >
-                <img src="assets/hero-cylinders.jpg" alt="" width="120" height="68">
+                <img src="assets/thumbs/hero-cylinders.jpg" alt="" width="120" height="68">
               </button>
               <button
                 type="button"
@@ -249,9 +248,8 @@
                 data-alt="Soldagem TIG de precisão com argônio e misturas industriais"
                 data-title="Gases para Solda e Corte"
                 data-desc="Argônio, Argônio Ultra Puro, Misturas Ar/CO₂, Acetileno, Nitrogênio e Oxigênio Industrial."
-                data-category="Gás Industrial"
               >
-                <img src="assets/industrial-gas.jpg" alt="" width="120" height="68">
+                <img src="assets/thumbs/industrial-gas.jpg" alt="" width="120" height="68">
               </button>
               <button
                 type="button"
@@ -264,9 +262,8 @@
                 data-alt="Cilindro de oxigênio medicinal com manômetro e umidificador para uso domiciliar"
                 data-title="Oxigênio Medicinal Domiciliar"
                 data-desc="Fornecimento seguro com orientação técnica para homecare, clínicas e hospitais."
-                data-category="Gás Medicinal/Domiciliar"
               >
-                <img src="assets/medicinal-oxygen.jpg" alt="" width="120" height="68">
+                <img src="assets/thumbs/medicinal-oxygen.jpg" alt="" width="120" height="68">
               </button>
               <button
                 type="button"
@@ -279,9 +276,8 @@
                 data-alt="Reguladores de pressão de latão, maçarico, bicos de corte e mangueiras"
                 data-title="Reguladores e Acessórios"
                 data-desc="Reguladores de pressão, maçaricos, mangueiras, válvulas corta-chama e locação de cilindros."
-                data-category="Equipamentos/Acessórios"
               >
-                <img src="assets/equipamentos.jpg" alt="" width="120" height="68">
+                <img src="assets/thumbs/equipamentos.jpg" alt="" width="120" height="68">
               </button>
             </div>
           </div>
@@ -289,21 +285,29 @@
       </div>
     </section>
 
-    <!-- 2. Seção Nossas Linhas de Produtos (3 Cards com zoom & preview) -->
+    <!-- 2. Seção Nossas Linhas de Produtos (Catálogo Filtrável com 6 Soluções) -->
     <section class="section section--alt" id="produtos">
       <div class="container">
-        <div class="section-header section-header--split" data-reveal>
-          <div>
+        <div class="catalog-top" data-reveal>
+          <div class="section-header section-header--split">
             <h2 class="section-title">Nossas Linhas de Produtos</h2>
             <p class="section-desc">
               Fornecimento completo com pureza controlada, cilindros testados e atendimento especializado para indústria, comércio, eventos e cuidados em casa.
             </p>
           </div>
+
+          <div class="catalog-filters" role="group" aria-label="Filtrar linha de produtos">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-chip" data-filter="industrial" aria-pressed="false">Industriais</button>
+            <button type="button" class="filter-chip" data-filter="medicinal" aria-pressed="false">Medicinais</button>
+            <button type="button" class="filter-chip" data-filter="co2" aria-pressed="false">CO₂ &amp; Eventos</button>
+            <button type="button" class="filter-chip" data-filter="equipamentos" aria-pressed="false">Equipamentos &amp; Locação</button>
+          </div>
         </div>
 
-        <div class="products-grid">
+        <div class="products-grid" id="productsGrid">
           <!-- Card 1: Gases Industriais -->
-          <article class="product-card" data-reveal>
+          <article class="product-card" data-category="industrial" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/industrial-gas.jpg"
@@ -319,7 +323,7 @@
                 aria-label="Ampliar detalhes de Gases Industriais"
                 data-src="assets/industrial-gas.jpg"
                 data-title="Gases Industriais"
-                data-desc="Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio, CO₂, BioCO₂ e Misturas Ar/CO₂ para solda MIG/MAG/TIG e oxicorte."
+                data-desc="Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio, CO₂ e Misturas Ar/CO₂ para solda MIG/MAG/TIG e oxicorte em cilindros de 1 m³ a 10 m³."
                 data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Gases Industriais."
               >
                 <i data-lucide="maximize-2" aria-hidden="true"></i>
@@ -334,11 +338,11 @@
               </div>
               <h3 class="product-card__title">Gases Industriais</h3>
               <p class="product-card__text">
-                Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio, CO₂ e Misturas para solda e corte. Foco em oficinas, serralherias e indústrias.
+                Oxigênio, Argônio, Argônio Ultra Puro, Acetileno, Nitrogênio e Misturas para solda e corte. Foco em oficinas, serralherias e indústrias.
               </p>
               <ul class="product-card__highlights">
-                <li><i data-lucide="check" aria-hidden="true"></i> Estabilidade de arco na solda MIG, MAG e TIG</li>
-                <li><i data-lucide="check" aria-hidden="true"></i> Cilindros de diversos volumes à pronta entrega</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Alta pureza na solda MIG, MAG e TIG</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Cilindros de 1 m³ a 10 m³ à pronta entrega</li>
               </ul>
               <div class="product-card__actions">
                 <a
@@ -362,7 +366,7 @@
           </article>
 
           <!-- Card 2: Gases Medicinais e Domiciliares -->
-          <article class="product-card" data-reveal>
+          <article class="product-card" data-category="medicinal" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/medicinal-oxygen.jpg"
@@ -421,7 +425,7 @@
           </article>
 
           <!-- Card 3: Equipamentos e Acessórios -->
-          <article class="product-card" data-reveal>
+          <article class="product-card" data-category="equipamentos" data-reveal>
             <div class="product-card__media">
               <img
                 src="assets/equipamentos.jpg"
@@ -472,6 +476,183 @@
                   type="button"
                   class="product-card__form-link quote-trigger"
                   data-category="Equipamentos/Acessórios"
+                >
+                  Ou preencher formulário rápido
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: CO2 & Água com Gás -->
+          <article class="product-card" data-category="co2" data-reveal>
+            <div class="product-card__media">
+              <img
+                src="assets/co2-agua-com-gas.jpg"
+                alt="Máquina gaseificadora de água com gás ao lado de cilindro compacto de CO2"
+                class="product-card__img"
+                loading="lazy"
+                width="1344"
+                height="756"
+              >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de Recarga de Água com Gás e BioCO2"
+                data-src="assets/co2-agua-com-gas.jpg"
+                data-title="Água com Gás e BioCO₂"
+                data-desc="Recarga rápida de cilindros para máquinas gaseificadoras domésticas, bares, restaurantes e chopeiras com CO₂ grau alimentício (BioCO₂)."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Recarga de Água com Gás / BioCO₂."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head">
+                <span class="product-card__icon" aria-hidden="true">
+                  <i data-lucide="droplets"></i>
+                </span>
+                <span class="product-card__tag product-card__tag--accent">CO₂ Alimentício</span>
+              </div>
+              <h3 class="product-card__title">Água com Gás e BioCO₂</h3>
+              <p class="product-card__text">
+                Enchemos seu cilindro de água com gás e fornecemos BioCO₂ alimentício para chopeiras, bebidas e bares.
+              </p>
+              <ul class="product-card__highlights">
+                <li><i data-lucide="check" aria-hidden="true"></i> Recarga para máquinas domésticas e comerciais</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Gás de pureza controlada para consumo</li>
+              </ul>
+              <div class="product-card__actions">
+                <a
+                  href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20%C3%81gua%20com%20G%C3%A1s%20e%20BioCO%E2%82%82."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--full"
+                >
+                  <i data-lucide="message-circle" aria-hidden="true"></i>
+                  <span>Solicitar Orçamento</span>
+                </a>
+                <button
+                  type="button"
+                  class="product-card__form-link quote-trigger"
+                  data-category="Recarga Água com Gás / CO₂ Eventos"
+                >
+                  Ou preencher formulário rápido
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Eventos e Canhão de CO2 -->
+          <article class="product-card" data-category="co2" data-reveal>
+            <div class="product-card__media">
+              <img
+                src="assets/co2-eventos.jpg"
+                alt="Canhões de CO2 disparando efeitos criogênicos em evento e formatura"
+                class="product-card__img"
+                loading="lazy"
+                width="1344"
+                height="756"
+              >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de CO2 com Pescador para Eventos"
+                data-src="assets/co2-eventos.jpg"
+                data-title="Eventos e Canhão de CO₂"
+                data-desc="Fornecimento de cilindro de CO₂ com tubo pescador para canhões de efeito em casamentos, formaturas, aniversários, shows e eventos corporativos."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento de cilindro de CO₂ com pescador para eventos."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head">
+                <span class="product-card__icon" aria-hidden="true">
+                  <i data-lucide="sparkles"></i>
+                </span>
+                <span class="product-card__tag">Eventos &amp; Festas</span>
+              </div>
+              <h3 class="product-card__title">CO₂ com Pescador e Eventos</h3>
+              <p class="product-card__text">
+                Cilindros de CO₂ com tubo pescador e fornecimento para canhões de efeito em casamentos, formaturas e festas.
+              </p>
+              <ul class="product-card__highlights">
+                <li><i data-lucide="check" aria-hidden="true"></i> Alta vazão para jatos criogênicos limpos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Agendamento programado no Vale do Aço</li>
+              </ul>
+              <div class="product-card__actions">
+                <a
+                  href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20CO%E2%82%82%20com%20pescador%20e%20eventos."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--full"
+                >
+                  <i data-lucide="message-circle" aria-hidden="true"></i>
+                  <span>Solicitar Orçamento</span>
+                </a>
+                <button
+                  type="button"
+                  class="product-card__form-link quote-trigger"
+                  data-category="Recarga Água com Gás / CO₂ Eventos"
+                >
+                  Ou preencher formulário rápido
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Locação de Cilindros e Pronta Entrega -->
+          <article class="product-card" data-category="equipamentos industrial medicinal" data-reveal>
+            <div class="product-card__media">
+              <img
+                src="assets/hero-cylinders.jpg"
+                alt="Central de cilindros inspecionados para locação e troca rápida na Oxigê Gases"
+                class="product-card__img"
+                loading="lazy"
+                width="1344"
+                height="756"
+              >
+              <button
+                type="button"
+                class="media-zoom-btn media-zoom-btn--card lightbox-trigger"
+                aria-label="Ampliar detalhes de Locação de Cilindros"
+                data-src="assets/hero-cylinders.jpg"
+                data-title="Locação e Troca de Cilindros"
+                data-desc="Locação flexível de cilindros industriais e medicinais com teste hidrostático em dia, rastreabilidade e reposição ágil."
+                data-wa="Olá, Oxigê Gases! Gostaria de solicitar um orçamento para Locação de Cilindro."
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__head">
+                <span class="product-card__icon" aria-hidden="true">
+                  <i data-lucide="package-check"></i>
+                </span>
+                <span class="product-card__tag">Venda &amp; Locação</span>
+              </div>
+              <h3 class="product-card__title">Locação de Cilindros</h3>
+              <p class="product-card__text">
+                Soluções em comodato e locação temporária para obras, manutenção industrial, eventos e tratamentos em casa.
+              </p>
+              <ul class="product-card__highlights">
+                <li><i data-lucide="check" aria-hidden="true"></i> Cilindros inspecionados e com lacre</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Suporte direto da central no Iguaçu</li>
+              </ul>
+              <div class="product-card__actions">
+                <a
+                  href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Loca%C3%A7%C3%A3o%20de%20Cilindro."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--full"
+                >
+                  <i data-lucide="message-circle" aria-hidden="true"></i>
+                  <span>Solicitar Orçamento</span>
+                </a>
+                <button
+                  type="button"
+                  class="product-card__form-link quote-trigger"
+                  data-category="Locação de Cilindro"
                 >
                   Ou preencher formulário rápido
                 </button>
@@ -560,6 +741,15 @@
                 width="1344"
                 height="756"
               >
+              <button
+                type="button"
+                class="media-zoom-btn"
+                id="spotlightZoomBtn"
+                aria-label="Ampliar foto do serviço selecionado"
+                title="Ampliar imagem"
+              >
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+              </button>
             </div>
             <div class="spotlight-viewer__body">
               <h3 class="spotlight-viewer__title" id="spotlightTitle">Recarga de Cilindro para Água com Gás</h3>
@@ -634,7 +824,7 @@
       </div>
     </section>
 
-    <!-- 5. Seção Calculadora de Autonomia (Oxigênio Medicinal) -->
+    <!-- 5. Seção Calculadora de Autonomia (Oxigênio Medicinal + Cilindro Visual) -->
     <section class="section" id="calculadora">
       <div class="container">
         <div class="section-header" data-reveal>
@@ -751,7 +941,7 @@
             </div>
           </div>
 
-          <!-- Lado Direito: Tempo Estimado (Resultado em tempo real) -->
+          <!-- Lado Direito: Tempo Estimado + Medidor Visual de Cilindro -->
           <div class="calc-panel calc-panel--result is-adequate" id="calcResultCard" aria-live="polite">
             <div class="calc-result__top">
               <div class="calc-result__header">
@@ -762,9 +952,21 @@
                 </span>
               </div>
 
-              <div class="calc-result__main">
-                <div class="calc-result__time" id="calcTimeDisplay">46h 40min</div>
-                <div class="calc-result__days" id="calcDaysDisplay">Aprox. 1 dia e 22 horas de uso contínuo</div>
+              <div class="calc-result__hero">
+                <!-- Medidor visual animado do cilindro -->
+                <div class="cylinder-gauge" aria-hidden="true">
+                  <div class="cylinder-gauge__valve"></div>
+                  <div class="cylinder-gauge__neck"></div>
+                  <div class="cylinder-gauge__tank">
+                    <div class="cylinder-gauge__fill" id="cylinderGaugeFill" style="height: 75%;"></div>
+                    <span class="cylinder-gauge__pct" id="cylinderGaugePct">75%</span>
+                  </div>
+                </div>
+
+                <div class="calc-result__main">
+                  <div class="calc-result__time" id="calcTimeDisplay">46h 40min</div>
+                  <div class="calc-result__days" id="calcDaysDisplay">Aprox. 1 dia e 22 horas de uso contínuo</div>
+                </div>
               </div>
 
               <div class="calc-result__metrics">
@@ -815,12 +1017,10 @@
     <section class="section section--alt" id="tamanhos">
       <div class="container">
         <div class="section-header section-header--split" data-reveal>
-          <div>
-            <h2 class="section-title">Comparativo rápido de cilindros medicinais</h2>
-            <p class="section-desc">
-              Referência considerando cilindro cheio a 200 kgf/cm², reserva residual de 10 kgf/cm² (190 kgf/cm² úteis) e fluxo de 2 L/min. Clique em um tamanho para simular acima.
-            </p>
-          </div>
+          <h2 class="section-title">Comparativo rápido de cilindros medicinais</h2>
+          <p class="section-desc">
+            Referência considerando cilindro cheio a 200 kgf/cm², reserva residual de 10 kgf/cm² (190 kgf/cm² úteis) e fluxo de 2 L/min. Clique em um tamanho para simular acima.
+          </p>
         </div>
 
         <div class="capacity-grid" data-reveal>
@@ -909,7 +1109,7 @@
       </div>
     </section>
 
-    <!-- 8. Seção Cobertura Regional e Modalidades -->
+    <!-- 8. Seção Cobertura Regional com Busca de Cidades e Modalidades -->
     <section class="section" id="cobertura">
       <div class="container">
         <div class="coverage-grid" data-reveal>
@@ -918,12 +1118,52 @@
             <p class="section-desc">
               Rotas diárias saindo da Rua Caetés, 279, no bairro Iguaçu, para agilizar entregas industriais, recargas residenciais e pedidos de eventos.
             </p>
-            <ul class="city-list">
-              <li><i data-lucide="map-pin" aria-hidden="true"></i> <span>Ipatinga (todos os bairros e distrito industrial)</span></li>
-              <li><i data-lucide="map-pin" aria-hidden="true"></i> <span>Coronel Fabriciano</span></li>
-              <li><i data-lucide="map-pin" aria-hidden="true"></i> <span>Timóteo</span></li>
-              <li><i data-lucide="map-pin" aria-hidden="true"></i> <span>Santana do Paraíso</span></li>
+
+            <div class="city-search">
+              <label for="citySearchInput" class="sr-only">Buscar cidade atendida</label>
+              <div class="city-search__box">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="citySearchInput"
+                  class="form-control city-search__input"
+                  placeholder="Digite sua cidade (ex.: Ipatinga, Timóteo...)"
+                >
+              </div>
+            </div>
+
+            <ul class="city-list" id="cityList">
+              <li data-city="ipatinga iguacu distrito industrial centro canaa cariru">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span><strong>Ipatinga</strong> — Todos os bairros e distrito industrial (entrega rápida)</span>
+              </li>
+              <li data-city="coronel fabriciano fabriciano">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span><strong>Coronel Fabriciano</strong> — Atendimento contínuo no Vale do Aço</span>
+              </li>
+              <li data-city="timoteo timóteo">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span><strong>Timóteo</strong> — Entregas para empresas, oficinas e residências</span>
+              </li>
+              <li data-city="santana do paraiso paraíso">
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                <span><strong>Santana do Paraíso</strong> — Cobertura industrial e domiciliar</span>
+              </li>
             </ul>
+
+            <div class="city-fallback" id="cityFallback" hidden>
+              <p>Não encontrou sua cidade na lista direta? Consulte nossas rotas regionais pelo WhatsApp:</p>
+              <a
+                href="https://wa.me/5531986494668"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+                id="cityFallbackBtn"
+              >
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <span>Consultar entrega no WhatsApp</span>
+              </a>
+            </div>
           </div>
 
           <div class="coverage-block coverage-block--card">
@@ -947,14 +1187,14 @@
       </div>
     </section>
 
-    <!-- 9. Seção Orçamento Rápido (Formulário WhatsApp) -->
+    <!-- 9. Seção Orçamento Rápido (3 Campos Obrigatórios + Chips Opcionais Inteligentes) -->
     <section class="section section--alt" id="orcamento">
       <div class="container">
         <div class="quote-wrapper" data-reveal>
           <div class="quote-info">
             <h2 class="section-title">Orçamento Rápido no WhatsApp</h2>
             <p class="quote-info__text">
-              Preencha os 3 campos ao lado e envie seu pedido direto para nossa equipe comercial em menos de 30 segundos.
+              Preencha os 3 campos ao lado (e marque detalhes opcionais se quiser) para enviar seu pedido direto à nossa equipe em menos de 30 segundos.
             </p>
 
             <ul class="quote-benefits">
@@ -1031,6 +1271,19 @@
                   required
                 >
                 <span class="form-error" id="quoteLocationError" role="alert"></span>
+              </div>
+
+              <!-- Opções rápidas opcionais (1 clique, sem travar envio) -->
+              <div class="quote-extras">
+                <span class="quote-extras__label">Detalhes opcionais (1 clique):</span>
+                <div class="quote-chips" role="group" aria-label="Tipo de pedido e entrega">
+                  <button type="button" class="quote-chip is-active" data-group="service" data-value="Recarga / Troca">Recarga / Troca</button>
+                  <button type="button" class="quote-chip" data-group="service" data-value="Locação / Comodato">Locação</button>
+                  <button type="button" class="quote-chip" data-group="service" data-value="Compra">Compra</button>
+                  <button type="button" class="quote-chip is-active" data-group="delivery" data-value="Entrega no endereço">Entrega</button>
+                  <button type="button" class="quote-chip" data-group="delivery" data-value="Retirada no balcão (Iguaçu)">Retirada</button>
+                  <button type="button" class="quote-chip" data-group="urgency" data-value="Urgente">Urgente</button>
+                </div>
               </div>
 
               <button type="submit" class="btn btn--whatsapp btn--lg btn--full">
@@ -1164,22 +1417,35 @@
     </div>
   </div>
 
-  <!-- Botão Flutuante do WhatsApp -->
-  <a
-    href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-float"
-    aria-label="Falar com a Oxigê Gases no WhatsApp"
-    title="Falar no WhatsApp"
-  >
-    <i data-lucide="message-circle" aria-hidden="true"></i>
-    <span class="whatsapp-float__label">WhatsApp</span>
-  </a>
+  <!-- Ações Flutuantes (Voltar ao Topo + WhatsApp) -->
+  <div class="floating-dock">
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTopBtn"
+      aria-label="Voltar ao topo da página"
+      title="Voltar ao topo"
+      hidden
+    >
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <a
+      href="https://wa.me/5531986494668?text=Ol%C3%A1%2C%20Oxig%C3%AA%20Gases!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-float"
+      aria-label="Falar com a Oxigê Gases no WhatsApp"
+      title="Falar no WhatsApp"
+    >
+      <i data-lucide="message-circle" aria-hidden="true"></i>
+      <span class="whatsapp-float__label">WhatsApp</span>
+    </a>
+  </div>
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Script principal -->
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

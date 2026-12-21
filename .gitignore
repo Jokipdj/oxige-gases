@@ -1,0 +1,8 @@
+.agents/
+.taste-skill/
+.vercel/
+.vercelignore
+skills-lock.json
+*.log
+Thumbs.db
+.DS_Store
